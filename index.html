@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎓 Graduation Noir · Parole che restano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c12;
+            background-image: radial-gradient(circle at 25% 0%, #1a1a2e 0%, #03060c 100%);
+            font-family: 'Inter', 'Segoe UI', system-ui, 'Poppins', 'Montserrat', sans-serif;
+            color: #eef4ff;
+            min-height: 100vh;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .dark-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .hero-dark {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .grad-tag {
+            display: inline-block;
+            background: rgba(255, 215, 120, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #ffdf99;
+            margin-bottom: 1rem;
+        }
+
+        .hero-dark h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #FFE6B0, #E8B06C, #CF9F5E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subdark {
+            font-size: 1.1rem;
+            color: #bfbfe0;
+            background: rgba(15, 20, 30, 0.7);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            margin-top: 1rem;
+            border: 1px solid #2f2b44;
+            font-weight: 500;
+        }
+
+        .glass-video {
+            background: rgba(18, 22, 35, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 215, 150, 0.2);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.6);
+            margin-bottom: 3.5rem;
+            overflow: hidden;
+        }
+
+        .video-dark-inner {
+            padding: 0.8rem;
+            background: #01010130;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 1.2rem;
+            display: block;
+            background: #000000;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+            border: 1px solid #3d345a;
+        }
+
+        .upload-bar-dark {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid #2a2740;
+        }
+
+        .dark-upload-btn {
+            background: #232136;
+            border: 1px solid #e4b363;
+            color: #ffefcf;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-upload-btn:hover {
+            background: #373456;
+            border-color: #f5cd8a;
+            transform: translateY(-2px);
+        }
+
+        .video-hint-dark {
+            color: #bcb5df;
+            font-size: 0.8rem;
+            background: #1a162d;
+            padding: 0.35rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+
+        .profs-title-dark {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin: 2rem 0 1.8rem 0;
+            border-bottom: 2px solid #332e4e;
+            padding-bottom: 0.6rem;
+        }
+
+        .profs-title-dark h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD966, #EEAA7B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .dark-badge {
+            background: #191e2c;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #ccb8ff;
+            border: 0.5px solid #564c82;
+        }
+
+        .dark-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.6rem;
+            margin-top: 1rem;
+        }
+
+        .dark-card {
+            background: #11141fcc;
+            backdrop-filter: blur(8px);
+            border-radius: 1.8rem;
+            transition: all 0.25s ease-out;
+            border: 1px solid #2a253f;
+            box-shadow: 0 15px 25px -12px rgba(0, 0, 0, 0.5);
+            cursor: default;
+            overflow: hidden;
+        }
+
+        .dark-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: #e6ba6b;
+            background: #151b2ad9;
+            box-shadow: 0 25px 30px -12px #000000aa;
+        }
+
+        .card-edge {
+            height: 5px;
+            background: linear-gradient(90deg, #9b7fd2, #e0a458, #cc8f4a);
+            width: 100%;
+        }
+
+        .card-body {
+            padding: 1.3rem 1.2rem 1.5rem 1.2rem;
+        }
+
+        .prof-name-dark {
+            font-size: 1.45rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid #dfac6b;
+            padding-left: 0.8rem;
+        }
+
+        .prof-name-dark span:first-child {
+            font-size: 1.3rem;
+        }
+
+        .quote-dark-container {
+            background: #02061770;
+            border-radius: 1.2rem;
+            padding: 1rem 0.8rem;
+            margin: 0.8rem 0 0.6rem;
+            border: 1px solid #2a264a;
+            text-align: center;
+        }
+
+        .quote-dark-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.4;
+            word-break: break-word;
+            display: inline-block;
+            font-family: 'Inter', monospace;
+            letter-spacing: -0.2px;
+            color: #fae6c3;
+        }
+
+        .repeat-dark-badge {
+            background: #21212e;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-top: 0.7rem;
+            display: inline-block;
+            color: #e9d6a7;
+            border: 0.5px solid #655a84;
+        }
+
+        .micro-note-dark {
+            font-size: 0.7rem;
+            text-align: right;
+            color: #958bad;
+            margin-top: 0.8rem;
+            font-style: italic;
+        }
+
+        .dark-footer {
+            margin-top: 4rem;
+            text-align: center;
+            background: #03040b80;
+            backdrop-filter: blur(4px);
+            padding: 1rem;
+            border-radius: 2rem;
+            color: #b9adcf;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid #27223e;
+        }
+
+        @media (max-width: 700px) {
+            .dark-container {
+                padding: 1rem;
+            }
+            .hero-dark h1 {
+                font-size: 2rem;
+            }
+            .profs-title-dark h2 {
+                font-size: 1.5rem;
+            }
+            .quote-dark-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dark-container">
+    <div class="hero-dark">
+        <div class="grad-tag">🔮 CLASS OF 2024 · THE ECHOES</div>
+        <h1>🎓 IL NOSTRO VIAGGIO <br> & LE FRASI CHE CI HANNO SCARTO</h1>
+        <div class="hero-subdark">⚡ "Un ricordo per ogni parola, un grazie a ogni prof."</div>
+    </div>
+
+    <!-- Video player - fixed upload -->
+    <div class="glass-video">
+        <div class="video-dark-inner">
+            <video id="gradVidDark" controls preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23111628'/%3E%3Ctext x='50%25' y='50%25' font-size='28' fill='%23e6c384' text-anchor='middle' dy='.3em' font-family='monospace'%3E📼 GRADUATION MEMORY 🎓%3C/text%3E%3C/svg%3E">
+                <source src="./video.mp4" type="video/mp4">
+                Your browser doesn't support video playback.
+            </video>
+        </div>
+        <div class="upload-bar-dark">
+            <label for="darkVideoUpload" class="dark-upload-btn">🎞️ Carica il tuo video</label>
+            <input type="file" id="darkVideoUpload" accept="video/mp4, video/quicktime, video/webm, video/avi" style="display: none;">
+            <div class="video-hint-dark">📀 Scegli il momento più emozionante (MP4, MOV, WEBM)</div>
+        </div>
+    </div>
+
+    <div class="profs-title-dark">
+        <h2>📢 I MAESTRI & LA LORO FRASE PIÙ DETTA</h2>
+        <div class="dark-badge">9 voci · parole eterne</div>
+    </div>
+    <div class="dark-card-grid" id="darkProfGrid"></div>
+    <div class="dark-footer">
+        🧷 “Tra ‘حكومة’, ‘State zitti’, ‘condotte’ e risate – ogni lezione è scolpita nel cuore. Grazie di tutto.”
+    </div>
+</div>
+
+<script>
+    const professorsDark = [
+        { name: "Prof. Mariafrancesca", phrase: "حكومة 🚨🕵🏻‍♀️", note: "sguardo investigativo" },
+        { name: "Prof. Marco Giovanni", phrase: "Raga, State zitti😡", note: "silenzio collettivo" },
+        { name: "Prof. Wael", phrase: "تملي يا شباب👨🏻‍🏫", note: "attenzione massima" },
+        { name: "Papà Nabil", phrase: "هديك كوندوتسس🔴🔴", note: "leggendario conduttore" },
+        { name: "Prof. Mohsen", phrase: "La sedia piange حبيبي😭👓", note: "dramma emozionale" },
+        { name: "Prof. Filippo", phrase: "fate l'esercizio 😑", note: "esercizio rituale" },
+        { name: "Prof. Michel", phrase: "il rè del misure 📏📐", note: "precisione certosina" },
+        { name: "Prof. Magdy", phrase: "مش عايز اديك كوندوتس", note: "niente scorciatoie" },
+        { name: "Prof. Maged", phrase: "يا شرير👺", note: "occhio severissimo" }
+    ];
+
+    function buildDarkGrid() {
+        const container = document.getElementById('darkProfGrid');
+        if (!container) return;
+        container.innerHTML = '';
+        professorsDark.forEach(prof => {
+            const card = document.createElement('div');
+            card.className = 'dark-card';
+            
+            const edge = document.createElement('div');
+            edge.className = 'card-edge';
+            
+            const body = document.createElement('div');
+            body.className = 'card-body';
+            
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'prof-name-dark';
+            nameDiv.innerHTML = `<span>🧑‍🏫</span><span>${escapeHtml(prof.name)}</span>`;
+            
+            const quoteBlock = document.createElement('div');
+            quoteBlock.className = 'quote-dark-container';
+            const quoteSpan = document.createElement('div');
+            quoteSpan.className = 'quote-dark-text';
+            quoteSpan.innerText = prof.phrase;
+            
+            if (/[\u0600-\u06FF\u0750-\u077F]/.test(prof.phrase)) {
+                quoteSpan.style.direction = 'rtl';
+                quoteSpan.style.fontFamily = "'Amiri', 'Inter', monospace";
+                quoteSpan.style.textAlign = 'center';
+                quoteSpan.style.display = 'block';
+            } else {
+                quoteSpan.style.direction = 'ltr';
+                quoteSpan.style.textAlign = 'center';
+            }
+            
+            const repeatMark = document.createElement('div');
+            repeatMark.className = 'repeat-dark-badge';
+            repeatMark.innerText = '🔁 più ripetuta in aula 🔁';
+            
+            const noteSpan = document.createElement('div');
+            noteSpan.className = 'micro-note-dark';
+            noteSpan.innerText = `✨ ${prof.note}`;
+            
+            quoteBlock.appendChild(quoteSpan);
+            quoteBlock.appendChild(repeatMark);
+            body.appendChild(nameDiv);
+            body.appendChild(quoteBlock);
+            body.appendChild(noteSpan);
+            card.appendChild(edge);
+            card.appendChild(body);
+            container.appendChild(card);
+        });
+    }
+    
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // FIXED: robust video upload handling
+    function initDarkVideoUpload() {
+        const uploadInput = document.getElementById('darkVideoUpload');
+        const videoElem = document.getElementById('gradVidDark');
+        if (!uploadInput || !videoElem) return;
+        
+        let currentObjectUrl = null;
+        
+        // Clean up function
+        function revokeCurrentUrl() {
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = null;
+            }
+        }
+        
+        uploadInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Check if it's a video
+            if (!file.type.startsWith('video/')) {
+                alert("❌ Per favore, seleziona un file video valido (mp4, mov, webm, avi)");
+                uploadInput.value = ''; // reset input
+                return;
+            }
+            
+            // Revoke old URL to avoid memory leaks
+            revokeCurrentUrl();
+            
+            // Create new object URL
+            const newUrl = URL.createObjectURL(file);
+            currentObjectUrl = newUrl;
+            
+            // Remove any existing source children to avoid conflict
+            while (videoElem.firstChild) {
+                videoElem.removeChild(videoElem.firstChild);
+            }
+            
+            // Set the video source directly
+            videoElem.src = newUrl;
+            videoElem.load();
+            
+            // Optional: auto play after loading
+            videoElem.play().catch(err => {
+                console.log("Autoplay blocked, user must click play manually.");
+            });
+            
+            // Optional: notify user
+            console.log("Video loaded successfully:", file.name);
+        });
+        
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            revokeCurrentUrl();
+        });
+        
+        // Also handle if the video element is removed/re-added? Not needed.
+    }
+    
+    function applyRTLToQuotes() {
+        const allQuotes = document.querySelectorAll('.quote-dark-text');
+        allQuotes.forEach(q => {
+            const rawText = q.innerText;
+            if (/[\u0600-\u06FF\u0750-\u077F]/.test(rawText)) {
+                q.style.direction = 'rtl';
+                q.style.fontFamily = "'Amiri', 'Inter', monospace";
+                q.style.textAlign = 'center';
+            } else {
+                q.style.direction = 'ltr';
+                q.style.textAlign = 'center';
+            }
+        });
+    }
+    
+    function observeRTL() {
+        const gridObserve = document.getElementById('darkProfGrid');
+        if (!gridObserve) return;
+        const observer = new MutationObserver(() => {
+            applyRTLToQuotes();
+        });
+        observer.observe(gridObserve, { childList: true, subtree: true, attributes: true });
+        applyRTLToQuotes();
+    }
+    
+    function initDarkTheme() {
+        buildDarkGrid();
+        initDarkVideoUpload();  // fixed function
+        observeRTL();
+        // Ensure video element is clean initially
+        const vid = document.getElementById('gradVidDark');
+        if (vid) {
+            vid.removeAttribute('src');
+            vid.load();
+        }
+    }
+    
+    initDarkTheme();
+</script>
+</body>
+</html>
